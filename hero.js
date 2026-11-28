@@ -122,10 +122,17 @@ function dismissHeroWhenHeaderReachesTop() {
     if (progress < 1) {
       requestAnimationFrame(animateScroll);
     } else {
-      // Lock scroll for 1 second after animation completes
+      // After animation, wait and then position to show Bryce properly
       setTimeout(() => {
-        scrollLocked = false;
-      }, 1000);
+        const introSection = document.querySelector('.intro-section');
+        const introTop = introSection.getBoundingClientRect().top + window.scrollY - 76;
+        window.scrollTo(0, introTop);
+        
+        // Lock scroll for 1 more second after positioning
+        setTimeout(() => {
+          scrollLocked = false;
+        }, 1000);
+      }, 300);
     }
   }
   
