@@ -351,7 +351,8 @@ button:focus-visible {
 }
 
 .intro-copy > p:not(.eyebrow) strong,
-.section-heading > p:last-child strong {
+.section-heading > p:last-child strong,
+.section-heading strong {
   color: var(--brass);
   font: 15px/1.85 Georgia, "Times New Roman", serif;
   font-weight: normal;
