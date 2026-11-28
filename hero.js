@@ -76,6 +76,7 @@ const headerElement = document.querySelector('.site-header');
 let heroDismissed = false;
 let preventScrollAboveHero = false;
 let isScrolling = false;
+let scrollLocked = false;
 
 function updateCueVisibility() {
   cueElement.classList.toggle('is-scroll-hidden', scrollingDown || !heroInView);
@@ -87,10 +88,23 @@ function dismissHeroWhenHeaderReachesTop() {
   }
 
   heroDismissed = true;
+  scrollLocked = true;
   const startScroll = window.scrollY;
   const targetScroll = 0;
   const startTime = performance.now();
   const duration = 600;
+  const pageContent = document.querySelector('.page-content');
+  
+  // Instantly make content invisible (no transition)
+  pageContent.style.transition = 'none';
+  pageContent.style.opacity = '0';
+  
+  // Force reflow to apply the instant opacity change
+  void pageContent.offsetHeight;
+  
+  // Now enable transition and fade in
+  pageContent.style.transition = 'opacity 0.6s ease';
+  pageContent.style.opacity = '1';
   
   heroElement.classList.add('is-dismissed');
   heroElement.setAttribute('aria-hidden', 'true');
@@ -107,6 +121,11 @@ function dismissHeroWhenHeaderReachesTop() {
     
     if (progress < 1) {
       requestAnimationFrame(animateScroll);
+    } else {
+      // Lock scroll for 1 second after animation completes
+      setTimeout(() => {
+        scrollLocked = false;
+      }, 1000);
     }
   }
   
@@ -123,6 +142,12 @@ function keepHeaderAtTopAfterHeroDismissal() {
 }
 
 window.addEventListener('scroll', () => {
+  // Prevent scrolling while locked
+  if (scrollLocked) {
+    window.scrollTo(0, 0);
+    return;
+  }
+  
   const scrollY = window.scrollY;
   if (scrollY !== lastScrollY) {
     scrollingDown = scrollY > lastScrollY;

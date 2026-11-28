@@ -72,8 +72,10 @@ button:focus-visible {
 }
 
 .site-header {
-  position: sticky;
+  position: fixed;
   top: 0;
+  left: 0;
+  right: 0;
   z-index: 20;
   display: flex;
   min-height: 76px;
@@ -235,6 +237,12 @@ button:focus-visible {
   overflow: visible;
   background: var(--linen);
   color: var(--walnut);
+  opacity: 1;
+  transition: opacity 0.6s ease;
+}
+
+.page-content.hero-dismissed {
+  opacity: 1;
 }
 
 .section-wrap {
@@ -245,7 +253,7 @@ button:focus-visible {
 .intro-section {
   position: relative;
   isolation: isolate;
-  padding-block: clamp(38px, 4vw, 58px) var(--section-space);
+  padding-block: clamp(100px, 13vw, 160px) var(--section-space);
 }
 
 .intro-section::before,
