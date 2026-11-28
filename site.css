@@ -235,12 +235,6 @@ button:focus-visible {
   overflow: visible;
   background: var(--linen);
   color: var(--walnut);
-  padding-top: 100svh;
-  transition: padding-top 0.6s ease;
-}
-
-.page-content.hero-dismissed {
-  padding-top: 0;
 }
 
 .section-wrap {

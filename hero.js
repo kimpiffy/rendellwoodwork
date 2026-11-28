@@ -88,18 +88,17 @@ function dismissHeroWhenHeaderReachesTop() {
 
   heroDismissed = true;
   const startScroll = window.scrollY;
-  const targetScroll = 0; // Land at top of page, intro shows right under nav
+  const targetScroll = 0;
   const startTime = performance.now();
   const duration = 600;
   
   heroElement.classList.add('is-dismissed');
-  document.querySelector('.page-content').classList.add('hero-dismissed');
   heroElement.setAttribute('aria-hidden', 'true');
   scrollingDown = false;
   heroInView = false;
   updateCueVisibility();
   
-  // Scroll up smoothly during the transition, landing at intro section
+  // Scroll up smoothly during the transition
   function animateScroll(now) {
     const elapsed = now - startTime;
     const progress = Math.min(elapsed / duration, 1);
@@ -141,7 +140,6 @@ window.addEventListener('pageshow', event => {
 
   heroDismissed = false;
   heroElement.classList.remove('is-dismissed');
-  document.querySelector('.page-content').classList.remove('hero-dismissed');
   heroElement.removeAttribute('aria-hidden');
   scrollingDown = false;
   heroInView = true;
