@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="180 180 440 440" fill="none">
+  <g stroke="#C5A475" stroke-width="8">
+    <circle cx="400" cy="286" r="114" transform="rotate(22.5 400 400)"/>
+    <circle cx="400" cy="286" r="114" transform="rotate(67.5 400 400)"/>
+    <circle cx="400" cy="286" r="114" transform="rotate(112.5 400 400)"/>
+    <circle cx="400" cy="286" r="114" transform="rotate(157.5 400 400)"/>
+    <circle cx="400" cy="286" r="114" transform="rotate(202.5 400 400)"/>
+    <circle cx="400" cy="286" r="114" transform="rotate(247.5 400 400)"/>
+    <circle cx="400" cy="286" r="114" transform="rotate(292.5 400 400)"/>
+    <circle cx="400" cy="286" r="114" transform="rotate(337.5 400 400)"/>
+  </g>
+</svg>
