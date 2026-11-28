@@ -1,3 +1,16 @@
+if ('scrollRestoration' in history) {
+  history.scrollRestoration = 'manual';
+}
+
+function resetScrollToTop() {
+  const rootStyle = document.documentElement.style;
+  rootStyle.scrollBehavior = 'auto';
+  window.scrollTo(0, 0);
+  requestAnimationFrame(() => rootStyle.removeProperty('scroll-behavior'));
+}
+
+resetScrollToTop();
+
 const $ = id => document.getElementById(id);
 const em = $('emblem');
 const whole = $('whole');
@@ -58,9 +71,36 @@ let lastScrollY = window.scrollY;
 let scrollingDown = false;
 let heroInView = true;
 const cueElement = $('cue');
+const heroElement = $('top');
+const headerElement = document.querySelector('.site-header');
+let heroDismissed = false;
 
 function updateCueVisibility() {
   cueElement.classList.toggle('is-scroll-hidden', scrollingDown || !heroInView);
+}
+
+function dismissHeroWhenHeaderReachesTop() {
+  if (heroDismissed || headerElement.getBoundingClientRect().top > 0) {
+    return;
+  }
+
+  heroDismissed = true;
+  heroElement.classList.add('is-dismissed');
+  heroElement.setAttribute('aria-hidden', 'true');
+  scrollingDown = false;
+  heroInView = false;
+  updateCueVisibility();
+}
+
+function keepHeaderAtTopAfterHeroDismissal() {
+  if (!heroDismissed || window.scrollY >= heroElement.offsetHeight) {
+    return;
+  }
+
+  const rootStyle = document.documentElement.style;
+  rootStyle.scrollBehavior = 'auto';
+  window.scrollTo(0, heroElement.offsetHeight);
+  requestAnimationFrame(() => rootStyle.removeProperty('scroll-behavior'));
 }
 
 window.addEventListener('scroll', () => {
@@ -70,7 +110,27 @@ window.addEventListener('scroll', () => {
     lastScrollY = scrollY;
     updateCueVisibility();
   }
+  dismissHeroWhenHeaderReachesTop();
+  keepHeaderAtTopAfterHeroDismissal();
 }, { passive: true });
+
+window.addEventListener('pageshow', event => {
+  if (!event.persisted) {
+    return;
+  }
+
+  heroDismissed = false;
+  heroElement.classList.remove('is-dismissed');
+  heroElement.removeAttribute('aria-hidden');
+  scrollingDown = false;
+  heroInView = true;
+  lastScrollY = 0;
+  resetScrollToTop();
+  updateCueVisibility();
+});
+
+requestAnimationFrame(dismissHeroWhenHeaderReachesTop);
+window.addEventListener('resize', keepHeaderAtTopAfterHeroDismissal);
 
 if ('IntersectionObserver' in window) {
   const heroObserver = new IntersectionObserver(([entry]) => {

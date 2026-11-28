@@ -52,6 +52,11 @@ button:focus-visible {
   background: var(--charcoal);
 }
 
+.hero.is-dismissed {
+  visibility: hidden;
+  pointer-events: none;
+}
+
 .finished .hero {
   background: var(--linen);
 }
@@ -567,9 +572,20 @@ button:focus-visible {
 .contact-section {
   display: grid;
   grid-template-columns: 1.1fr .9fr;
-  gap: clamp(48px, 10vw, 150px);
+  grid-template-areas:
+    "copy details"
+    "icons details";
+  column-gap: clamp(48px, 10vw, 150px);
   padding-block: var(--section-space);
   border-top: 1px solid rgb(88 64 46 / 16%);
+}
+
+.contact-copy {
+  grid-area: copy;
+}
+
+.contact-details {
+  grid-area: details;
 }
 
 .contact-copy .section-title {
@@ -585,6 +601,7 @@ button:focus-visible {
 }
 
 .contact-icons {
+  grid-area: icons;
   display: flex;
   justify-content: center;
   gap: clamp(12px, 4vw, 20px);
@@ -929,6 +946,12 @@ button:focus-visible {
   transition: opacity .35s ease, transform .35s ease;
 }
 
+@media (min-width: 761px) and (max-height: 900px) {
+  .scrollcue {
+    bottom: 20%;
+  }
+}
+
 .scrollcue.is-scroll-hidden {
   opacity: 0 !important;
   pointer-events: none;
@@ -1023,8 +1046,8 @@ button:focus-visible {
 
   .intro-layout {
     grid-template-areas:
-      "copy"
-      "image";
+      "image"
+      "copy";
     grid-template-columns: minmax(0, 1fr);
     gap: 38px;
   }
@@ -1040,7 +1063,19 @@ button:focus-visible {
 
   .contact-section {
     grid-template-columns: 1fr;
+    grid-template-areas:
+      "copy"
+      "details"
+      "icons";
     gap: 36px;
+  }
+
+  .contact-icons {
+    margin-top: 0;
+  }
+
+  .contact-submit {
+    justify-self: center;
   }
 
   .footer-main {
@@ -1106,13 +1141,13 @@ button:focus-visible {
   .footer-main {
     grid-template-columns: 1fr;
     flex-direction: column;
-    align-items: flex-start;
+    align-items: center;
     gap: 28px;
     padding-bottom: 28px;
   }
 
   .footer-contact {
-    text-align: left;
+    text-align: center;
   }
 
   .footer-bottom {
@@ -1122,10 +1157,16 @@ button:focus-visible {
       "credit credit";
     gap: 12px 8px;
     font-size: 9px;
+    text-align: center;
   }
 
   .footer-bottom > span {
     min-width: 0;
+    justify-self: center;
+  }
+
+  .footer-bottom .back-to-top {
+    justify-self: center;
   }
 
 }
