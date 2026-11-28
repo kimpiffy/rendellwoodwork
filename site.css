@@ -1034,6 +1034,10 @@ button:focus-visible {
     gap: 16px;
   }
 
+  .page-content {
+    padding-top: 100px;
+  }
+
   .clients-section .section-heading {
     grid-template-columns: minmax(0, 1fr);
     gap: 16px;
