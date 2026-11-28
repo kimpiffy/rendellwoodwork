@@ -47,14 +47,24 @@ button:focus-visible {
   display: grid;
   min-height: 100svh;
   place-items: center;
-  position: relative;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  width: 100%;
+  z-index: 25;
   overflow: hidden;
   background: var(--charcoal);
+  transition: min-height 0.6s ease, height 0.6s ease, z-index 0.6s ease;
 }
 
 .hero.is-dismissed {
+  min-height: 0;
+  height: 0;
+  overflow: hidden;
   visibility: hidden;
   pointer-events: none;
+  z-index: 0;
 }
 
 .finished .hero {
@@ -225,6 +235,12 @@ button:focus-visible {
   overflow: visible;
   background: var(--linen);
   color: var(--walnut);
+  padding-top: 100svh;
+  transition: padding-top 0.6s ease;
+}
+
+.page-content.hero-dismissed {
+  padding-top: 0;
 }
 
 .section-wrap {
@@ -266,6 +282,12 @@ button:focus-visible {
   color: #e4dccf;
 }
 
+.clients-section .section-heading > p:last-child strong {
+  color: var(--brass);
+  font: 400 Georgia, "Times New Roman", serif;
+  font-weight: normal;
+}
+
 .eyebrow {
   margin: 0 0 22px;
   color: var(--oak);
@@ -279,7 +301,7 @@ button:focus-visible {
   margin: 0;
   color: var(--charcoal);
   font: 400 clamp(42px, 8vw, 106px)/1.07 Georgia, "Times New Roman", serif;
-  letter-spacing: -.035em;
+  letter-spacing: -.015em;
 }
 
 .intro-title em,
@@ -289,6 +311,11 @@ button:focus-visible {
 .footer-line em {
   color: var(--oak);
   font-weight: 400;
+}
+
+.intro-title em {
+  letter-spacing: .02em;
+  font-size: 0.90em;
 }
 
 .intro-layout {
@@ -304,9 +331,7 @@ button:focus-visible {
   grid-area: image;
   width: 100%;
   border-radius: 10px;
-  clip-path: inset(0 round 10px);
   overflow: hidden;
-  -webkit-mask-image: -webkit-radial-gradient(white, black);
 }
 
 .intro-image {
@@ -314,8 +339,7 @@ button:focus-visible {
   width: 100%;
   max-height: 650px;
   border-radius: 10px;
-  clip-path: inset(0 round 10px);
-  object-fit: contain;
+  object-fit: cover;
 }
 
 .intro-copy {
@@ -329,17 +353,24 @@ button:focus-visible {
 .contact-copy > p:not(.eyebrow) {
   color: #665746;
   font: 15px/1.85 Arial, sans-serif;
-  letter-spacing: .015em;
+  letter-spacing: .033em;
+}
+
+.intro-copy > p:not(.eyebrow) strong,
+.section-heading > p:last-child strong {
+  color: var(--brass);
+  font: 15px/1.85 Georgia, "Times New Roman", serif;
+  font-weight: normal;
 }
 
 .intro-title {
   margin-bottom: 34px;
-  font-size: clamp(38px, 5.6vw, 72px);
+  font-size: clamp(28px, 5vw, 60px);
 }
 
 .section-title {
   margin-bottom: 34px;
-  font-size: clamp(38px, 5.4vw, 68px);
+  font-size: clamp(32px, 5vw, 60px);
 }
 
 .intro-copy > p:not(.eyebrow) {
@@ -605,7 +636,7 @@ button:focus-visible {
   display: flex;
   justify-content: center;
   gap: clamp(12px, 4vw, 20px);
-  margin-top: 80px;
+  margin-top: 60px;
 }
 
 .contact-icon {

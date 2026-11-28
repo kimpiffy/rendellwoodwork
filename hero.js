@@ -74,6 +74,8 @@ const cueElement = $('cue');
 const heroElement = $('top');
 const headerElement = document.querySelector('.site-header');
 let heroDismissed = false;
+let preventScrollAboveHero = false;
+let isScrolling = false;
 
 function updateCueVisibility() {
   cueElement.classList.toggle('is-scroll-hidden', scrollingDown || !heroInView);
@@ -85,22 +87,40 @@ function dismissHeroWhenHeaderReachesTop() {
   }
 
   heroDismissed = true;
+  const startScroll = window.scrollY;
+  const targetScroll = 0; // Land at top of page, intro shows right under nav
+  const startTime = performance.now();
+  const duration = 600;
+  
   heroElement.classList.add('is-dismissed');
+  document.querySelector('.page-content').classList.add('hero-dismissed');
   heroElement.setAttribute('aria-hidden', 'true');
   scrollingDown = false;
   heroInView = false;
   updateCueVisibility();
+  
+  // Scroll up smoothly during the transition, landing at intro section
+  function animateScroll(now) {
+    const elapsed = now - startTime;
+    const progress = Math.min(elapsed / duration, 1);
+    const currentScroll = startScroll + (targetScroll - startScroll) * progress;
+    window.scrollTo(0, currentScroll);
+    
+    if (progress < 1) {
+      requestAnimationFrame(animateScroll);
+    }
+  }
+  
+  requestAnimationFrame(animateScroll);
 }
 
 function keepHeaderAtTopAfterHeroDismissal() {
-  if (!heroDismissed || window.scrollY >= heroElement.offsetHeight) {
+  if (!heroDismissed) {
     return;
   }
 
-  const rootStyle = document.documentElement.style;
-  rootStyle.scrollBehavior = 'auto';
-  window.scrollTo(0, heroElement.offsetHeight);
-  requestAnimationFrame(() => rootStyle.removeProperty('scroll-behavior'));
+  // The hero is collapsing with transition, let it happen naturally
+  // Don't interfere with scroll
 }
 
 window.addEventListener('scroll', () => {
@@ -110,8 +130,8 @@ window.addEventListener('scroll', () => {
     lastScrollY = scrollY;
     updateCueVisibility();
   }
+  
   dismissHeroWhenHeaderReachesTop();
-  keepHeaderAtTopAfterHeroDismissal();
 }, { passive: true });
 
 window.addEventListener('pageshow', event => {
@@ -121,6 +141,7 @@ window.addEventListener('pageshow', event => {
 
   heroDismissed = false;
   heroElement.classList.remove('is-dismissed');
+  document.querySelector('.page-content').classList.remove('hero-dismissed');
   heroElement.removeAttribute('aria-hidden');
   scrollingDown = false;
   heroInView = true;
@@ -129,8 +150,10 @@ window.addEventListener('pageshow', event => {
   updateCueVisibility();
 });
 
-requestAnimationFrame(dismissHeroWhenHeaderReachesTop);
-window.addEventListener('resize', keepHeaderAtTopAfterHeroDismissal);
+window.addEventListener('resize', () => {
+  fitWordmarkSubtitle();
+  fitBannerWordmarks();
+});
 
 if ('IntersectionObserver' in window) {
   const heroObserver = new IntersectionObserver(([entry]) => {
