@@ -16,7 +16,10 @@ menuButton.addEventListener('click', () => {
 });
 
 primaryNav.addEventListener('click', event => {
-  if (event.target.closest('a')) setMenuOpen(false);
+  const link = event.target.closest('a');
+  if (!link) return;
+  if (link.hasAttribute('data-placeholder')) event.preventDefault();
+  setMenuOpen(false);
 });
 
 document.addEventListener('keydown', event => {
